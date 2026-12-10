@@ -1,0 +1,273 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0B1F3A;
+  --color-navy-deep: #071426;
+  --color-on-navy: #FFFFFF;
+  --color-royal: #1A56DB;
+  --color-on-royal: #FFFFFF;
+  --color-ice: #EFF6FF;
+  --color-on-ice: #0B1F3A;
+  --color-success: #0F766E;
+  --color-on-success: #FFFFFF;
+  --color-success-container: #ECFDF5;
+  --color-on-success-container: #065F46;
+  --color-warning: #B45309;
+  --color-on-warning: #FFFFFF;
+  --color-warning-container: #FFFBEB;
+  --color-on-warning-container: #92400E;
+  --color-info: #1D4ED8;
+  --color-on-info: #FFFFFF;
+  --color-info-container: #DBEAFE;
+  --color-on-info-container: #1E3A8A;
+  --color-indigo-accent: #1D4ED8;
+  --color-indigo-soft: #EEF2FF;
+  --color-electric: #2563EB;
+  --color-violet-accent: #4338CA;
+  --color-violet-soft: #EEF2FF;
+
+  --color-light-primary: #1D4ED8;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #1A56DB;
+  --color-light-on-primary-container: #FFFFFF;
+  --color-light-secondary: #334155;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #DBEAFE;
+  --color-light-on-secondary-container: #0B1F3A;
+  --color-light-tertiary: #9A3412;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #FFEDD5;
+  --color-light-on-tertiary-container: #7C2D12;
+  --color-light-error: #DC2626;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FEF2F2;
+  --color-light-on-error-container: #991B1B;
+  --color-light-background: #F8FAFC;
+  --color-light-on-background: #0F172A;
+  --color-light-surface: #FFFFFF;
+  --color-light-surface-dim: #E2E8F0;
+  --color-light-surface-bright: #FFFFFF;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F1F5F9;
+  --color-light-surface-container: #E2E8F0;
+  --color-light-surface-container-high: #CBD5E1;
+  --color-light-surface-container-highest: #CBD5E1;
+  --color-light-on-surface: #0F172A;
+  --color-light-surface-variant: #E2E8F0;
+  --color-light-on-surface-variant: #475569;
+  --color-light-outline: #64748B;
+  --color-light-outline-variant: #E2E8F0;
+  --color-light-inverse-surface: #0F172A;
+  --color-light-inverse-on-surface: #F8FAFC;
+  --color-light-inverse-primary: #BFDBFE;
+
+  --color-dark-primary: #93C5FD;
+  --color-dark-on-primary: #0B1F3A;
+  --color-dark-primary-container: #1D4ED8;
+  --color-dark-on-primary-container: #DBEAFE;
+  --color-dark-secondary: #CBD5E1;
+  --color-dark-on-secondary: #0F172A;
+  --color-dark-secondary-container: #1E293B;
+  --color-dark-on-secondary-container: #E2E8F0;
+  --color-dark-tertiary: #FDBA74;
+  --color-dark-on-tertiary: #7C2D12;
+  --color-dark-tertiary-container: #9A3412;
+  --color-dark-on-tertiary-container: #FFEDD5;
+  --color-dark-error: #FCA5A5;
+  --color-dark-on-error: #7F1D1D;
+  --color-dark-error-container: #991B1B;
+  --color-dark-on-error-container: #FEE2E2;
+  --color-dark-background: #071426;
+  --color-dark-on-background: #F1F5F9;
+  --color-dark-surface: #0B1F3A;
+  --color-dark-surface-dim: #071426;
+  --color-dark-surface-bright: #1E3A5F;
+  --color-dark-surface-container-lowest: #071426;
+  --color-dark-surface-container-low: #0F2942;
+  --color-dark-surface-container: #163252;
+  --color-dark-surface-container-high: #1E3E63;
+  --color-dark-surface-container-highest: #274C77;
+  --color-dark-on-surface: #F1F5F9;
+  --color-dark-surface-variant: #1E3A5F;
+  --color-dark-on-surface-variant: #CBD5E1;
+  --color-dark-outline: #64748B;
+  --color-dark-outline-variant: #1E3A5F;
+  --color-dark-inverse-surface: #F1F5F9;
+  --color-dark-inverse-on-surface: #0F172A;
+  --color-dark-inverse-primary: #2563EB;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 48px;
+  --spacing-page-margin: 24px;
+
+  --font-display: "Plus Jakarta Sans", sans-serif;
+  --font-headline: "Plus Jakarta Sans", sans-serif;
+  --font-title: "Plus Jakarta Sans", sans-serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --font-label: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --text-display-lg: 3.125rem;
+  --text-display-lg--line-height: 3.5rem;
+  --text-display-lg--letter-spacing: -0.055rem;
+  --text-display-lg--font-weight: 700;
+
+  --text-display-lg-mobile: 2.125rem;
+  --text-display-lg-mobile--line-height: 2.5rem;
+  --text-display-lg-mobile--letter-spacing: -0.03rem;
+  --text-display-lg-mobile--font-weight: 700;
+
+  --text-display-md: 2.25rem;
+  --text-display-md--line-height: 2.75rem;
+  --text-display-md--letter-spacing: -0.04rem;
+  --text-display-md--font-weight: 700;
+
+  --text-display-md-mobile: 1.75rem;
+  --text-display-md-mobile--line-height: 2.25rem;
+  --text-display-md-mobile--letter-spacing: -0.02rem;
+  --text-display-md-mobile--font-weight: 700;
+
+  --text-headline-lg: 1.75rem;
+  --text-headline-lg--line-height: 2.25rem;
+  --text-headline-lg--letter-spacing: -0.025rem;
+  --text-headline-lg--font-weight: 700;
+
+  --text-headline-md: 1.375rem;
+  --text-headline-md--line-height: 1.875rem;
+  --text-headline-md--letter-spacing: -0.018rem;
+  --text-headline-md--font-weight: 600;
+
+  --text-headline-sm: 1.125rem;
+  --text-headline-sm--line-height: 1.625rem;
+  --text-headline-sm--letter-spacing: -0.012rem;
+  --text-headline-sm--font-weight: 600;
+
+  --text-title-lg: 1.0625rem;
+  --text-title-lg--line-height: 1.5rem;
+  --text-title-lg--letter-spacing: -0.008rem;
+  --text-title-lg--font-weight: 600;
+
+  --text-title-md: 0.9375rem;
+  --text-title-md--line-height: 1.375rem;
+  --text-title-md--font-weight: 600;
+
+  --text-title-sm: 0.875rem;
+  --text-title-sm--line-height: 1.25rem;
+  --text-title-sm--font-weight: 600;
+
+  --text-body-lg: 1rem;
+  --text-body-lg--line-height: 1.6rem;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 0.875rem;
+  --text-body-md--line-height: 1.375rem;
+  --text-body-md--font-weight: 400;
+
+  --text-body-sm: 0.78125rem;
+  --text-body-sm--line-height: 1.15rem;
+  --text-body-sm--font-weight: 400;
+
+  --text-label-lg: 0.875rem;
+  --text-label-lg--line-height: 1.25rem;
+  --text-label-lg--font-weight: 500;
+
+  --text-label-md: 0.78125rem;
+  --text-label-md--line-height: 1.05rem;
+  --text-label-md--font-weight: 500;
+
+  --text-label-sm: 0.6875rem;
+  --text-label-sm--line-height: 1rem;
+  --text-label-sm--font-weight: 600;
+
+  --text-mono-md: 0.8125rem;
+  --text-mono-md--line-height: 1.125rem;
+  --text-mono-md--font-weight: 500;
+
+  --text-mono-sm: 0.6875rem;
+  --text-mono-sm--line-height: 1rem;
+  --text-mono-sm--font-weight: 500;
+
+  --radius-sm: 6px;
+  --radius-DEFAULT: 8px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+}
+
+@layer base {
+  body {
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@keyframes cp-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    #f1f5f9 0%,
+    #f8fafc 45%,
+    #e2e8f0 55%,
+    #f1f5f9 100%
+  );
+  background-size: 200% 100%;
+  animation: cp-shimmer 1.5s ease-in-out infinite;
+}
+
+.glass-surface {
+  background-color: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.glass-navy {
+  background-color: rgba(11, 31, 58, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.saas-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(11, 31, 58, 0.04), 0 4px 16px rgba(11, 31, 58, 0.03);
+}
+
+.saas-card-interactive {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(11, 31, 58, 0.04), 0 4px 14px rgba(11, 31, 58, 0.03);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.saas-card-interactive:hover {
+  border-color: rgba(37, 99, 235, 0.35);
+  box-shadow: 0 4px 12px rgba(11, 31, 58, 0.06), 0 12px 28px rgba(29, 78, 216, 0.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .skeleton-shimmer {
+    animation: none !important;
+  }
+}

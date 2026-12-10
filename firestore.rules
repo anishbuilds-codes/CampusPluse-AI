@@ -1,0 +1,414 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net (Default-Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Global Hardened Primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerifiedUser() && request.auth.token.email == 'banerjeeanish015@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isVerifiedUser() &&
+        exists(/databases/$(database)/documents/staffRoles/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/staffRoles/$(request.auth.uid)).data.role == 'admin'
+      );
+    }
+
+    function isManagement() {
+      return isBootstrappedAdmin() || (
+        isVerifiedUser() &&
+        exists(/databases/$(database)/documents/staffRoles/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/staffRoles/$(request.auth.uid)).data.role == 'management'
+      );
+    }
+
+    function isStaff() {
+      return isAdmin() || isManagement();
+    }
+
+    function departmentDocIdFromName(deptName) {
+      return deptName.lower().replace('[^a-z0-9]+', '_').replace('^_+|_+$', '');
+    }
+
+    function canManageDepartment(deptName) {
+      let deptId = departmentDocIdFromName(deptName);
+      return isBootstrappedAdmin() || (
+        isAdmin() && (
+          deptId.size() == 0 ||
+          !exists(/databases/$(database)/documents/departments/$(deptId)) ||
+          get(/databases/$(database)/documents/departments/$(deptId)).data.assignedAdminIds.size() == 0 ||
+          request.auth.uid in get(/databases/$(database)/documents/departments/$(deptId)).data.assignedAdminIds
+        )
+      );
+    }
+
+    // 3. Entity Validation Blueprints
+    function isValidUser(data) {
+      return data.keys().hasAll(['uid', 'name', 'email', 'role', 'department', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'name', 'email', 'role', 'department', 'createdAt'])
+        && isValidId(data.uid)
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 100
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 200
+        && data.role in ['student', 'admin', 'management']
+        && data.department is string && data.department.size() >= 1 && data.department.size() <= 100
+        && data.createdAt is timestamp;
+    }
+
+    function isValidStaffRole(data) {
+      return data.keys().hasAll(['uid', 'role', 'assignedBy', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'role', 'assignedBy', 'updatedAt'])
+        && isValidId(data.uid)
+        && data.role in ['admin', 'management']
+        && isValidId(data.assignedBy)
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidComplaint(data) {
+      return data.keys().hasAll([
+          'complaintId', 'studentId', 'title', 'description', 'imageUrl',
+          'location', 'category', 'suggestedPriority', 'confirmedPriority',
+          'aiExplanation', 'assignedDepartment', 'status', 'createdAt',
+          'updatedAt', 'resolutionNotes'
+        ])
+        && data.keys().hasOnly([
+          'complaintId', 'studentId', 'title', 'description', 'imageUrl',
+          'imageStoragePath', 'location', 'category', 'suggestedPriority',
+          'confirmedPriority', 'aiExplanation', 'assignedDepartment', 'status',
+          'createdAt', 'updatedAt', 'resolutionNotes', 'reporterName',
+          'aiConfidence', 'aiSuggestedCategory', 'aiLocationHint', 'aiSummary',
+          'aiImageStatus', 'aiNeedsClarification', 'aiClarificationPrompt',
+          'aiUrgentReview', 'aiHazardNote', 'aiDuplicateIds', 'aiDuplicateExplanation',
+          'duplicatesCount', 'assignedTechnician', 'targetSla'
+        ])
+        && data.complaintId is string && data.complaintId.size() >= 3 && data.complaintId.size() <= 32 && data.complaintId.matches('^[a-zA-Z0-9_\\-]+$')
+        && isValidId(data.studentId)
+        && data.title is string && data.title.size() >= 3 && data.title.size() <= 160
+        && data.description is string && data.description.size() >= 5 && data.description.size() <= 2000
+        && data.imageUrl is string && data.imageUrl.size() <= 2000 && (data.imageUrl.size() == 0 || data.imageUrl.matches('^https://.*'))
+        && (!('imageStoragePath' in data) || (data.imageStoragePath is string && data.imageStoragePath.size() <= 500))
+        && data.location is string && data.location.size() >= 2 && data.location.size() <= 160
+        && data.category is string && data.category.size() >= 2 && data.category.size() <= 60
+        && data.suggestedPriority in ['Critical', 'High', 'Medium', 'Low']
+        && data.confirmedPriority in ['Critical', 'High', 'Medium', 'Low']
+        && data.aiExplanation is string && data.aiExplanation.size() >= 2 && data.aiExplanation.size() <= 1000
+        && data.assignedDepartment is string && data.assignedDepartment.size() >= 2 && data.assignedDepartment.size() <= 60
+        && data.status in ['Submitted', 'Under Review', 'Assigned', 'In Progress', 'Resolved', 'Rejected', 'Pending Review']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && data.resolutionNotes is list
+        && data.resolutionNotes.size() <= 50
+        && (data.resolutionNotes.size() == 0 || data.resolutionNotes[0] is map)
+        && (!('reporterName' in data) || (data.reporterName is string && data.reporterName.size() >= 1 && data.reporterName.size() <= 100))
+        && (!('aiConfidence' in data) || (data.aiConfidence is int && data.aiConfidence >= 0 && data.aiConfidence <= 100))
+        && (!('aiSuggestedCategory' in data) || (data.aiSuggestedCategory is string && data.aiSuggestedCategory.size() >= 2 && data.aiSuggestedCategory.size() <= 60))
+        && (!('aiLocationHint' in data) || (data.aiLocationHint is string && data.aiLocationHint.size() <= 160))
+        && (!('aiSummary' in data) || (data.aiSummary is string && data.aiSummary.size() <= 500))
+        && (!('aiImageStatus' in data) || (data.aiImageStatus in ['clear', 'unclear', 'not_provided']))
+        && (!('aiNeedsClarification' in data) || (data.aiNeedsClarification is bool))
+        && (!('aiClarificationPrompt' in data) || (data.aiClarificationPrompt is string && data.aiClarificationPrompt.size() <= 400))
+        && (!('aiUrgentReview' in data) || (data.aiUrgentReview is bool))
+        && (!('aiHazardNote' in data) || (data.aiHazardNote is string && data.aiHazardNote.size() <= 400))
+        && (!('aiDuplicateIds' in data) || (
+          data.aiDuplicateIds is list
+          && data.aiDuplicateIds.size() <= 10
+          && (data.aiDuplicateIds.size() == 0 || data.aiDuplicateIds[0] is string)
+        ))
+        && (!('aiDuplicateExplanation' in data) || (data.aiDuplicateExplanation is string && data.aiDuplicateExplanation.size() <= 600))
+        && (!('duplicatesCount' in data) || (data.duplicatesCount is int && data.duplicatesCount >= 0 && data.duplicatesCount <= 1000))
+        && (!('assignedTechnician' in data) || (data.assignedTechnician is string && data.assignedTechnician.size() >= 1 && data.assignedTechnician.size() <= 100))
+        && (!('targetSla' in data) || (data.targetSla is string && data.targetSla.size() >= 1 && data.targetSla.size() <= 40));
+    }
+
+    function isValidComplaintIndex(data) {
+      return data.keys().hasAll([
+          'complaintId', 'title', 'descriptionSnippet', 'category',
+          'location', 'building', 'status', 'isPublicIndex', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'complaintId', 'title', 'descriptionSnippet', 'category',
+          'location', 'building', 'status', 'isPublicIndex', 'createdAt'
+        ])
+        && data.complaintId is string && data.complaintId.size() >= 3 && data.complaintId.size() <= 32 && data.complaintId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.title is string && data.title.size() >= 3 && data.title.size() <= 160
+        && data.descriptionSnippet is string && data.descriptionSnippet.size() >= 5 && data.descriptionSnippet.size() <= 600
+        && data.category is string && data.category.size() >= 2 && data.category.size() <= 60
+        && data.location is string && data.location.size() >= 2 && data.location.size() <= 160
+        && data.building is string && data.building.size() >= 1 && data.building.size() <= 100
+        && data.status in ['Submitted', 'Under Review', 'Assigned', 'In Progress', 'Resolved', 'Rejected', 'Pending Review']
+        && data.isPublicIndex == true
+        && data.createdAt is timestamp;
+    }
+
+    function isValidStatusHistory(data) {
+      return data.keys().hasAll(['actorUid', 'title', 'createdAt'])
+        && data.keys().hasOnly(['actorUid', 'title', 'createdAt'])
+        && isValidId(data.actorUid)
+        && data.title is string && data.title.size() >= 2 && data.title.size() <= 160
+        && data.createdAt is timestamp;
+    }
+
+    function parentComplaint(complaintId) {
+      return get(/databases/$(database)/documents/complaints/$(complaintId)).data;
+    }
+
+    function isValidDepartment(data) {
+      return data.keys().hasAll(['departmentId', 'departmentName', 'assignedAdminIds'])
+        && data.keys().hasOnly(['departmentId', 'departmentName', 'assignedAdminIds'])
+        && isValidId(data.departmentId)
+        && data.departmentName is string && data.departmentName.size() >= 2 && data.departmentName.size() <= 80
+        && data.assignedAdminIds is list
+        && data.assignedAdminIds.size() <= 30
+        && (data.assignedAdminIds.size() == 0 || isValidId(data.assignedAdminIds[0]));
+    }
+
+    function isValidNotification(data) {
+      return data.keys().hasAll(['notificationId', 'userId', 'message', 'read', 'createdAt'])
+        && data.keys().hasOnly(['notificationId', 'userId', 'message', 'read', 'createdAt'])
+        && isValidId(data.notificationId)
+        && isValidId(data.userId)
+        && data.message is string && data.message.size() >= 2 && data.message.size() <= 500
+        && data.read is bool
+        && data.createdAt is timestamp;
+    }
+
+    // 4. Connectivity Check Document (Read-Only)
+    match /test/{docId} {
+      allow get: if docId == 'connection';
+      allow list, create, update, delete: if false;
+    }
+
+    // 5. Users Collection (Owner or Admin only to protect email PII; public signup locked to role = 'student')
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid);
+
+      allow create: if isVerifiedUser()
+        && isValidId(userId)
+        && isValidUser(incoming())
+        && incoming().uid == request.auth.uid
+        && userId == request.auth.uid
+        && (incoming().role == 'student' || isAdmin())
+        && incoming().createdAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(userId)
+        && isValidUser(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && (
+          isAdmin() ||
+          (
+            isOwner(userId)
+            && incoming().role == existing().role
+            && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'department'])
+          )
+        );
+
+      allow delete: if isAdmin();
+    }
+
+    // 6. Staff Role Assignments (Trusted RBAC)
+    match /staffRoles/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create, update: if isAdmin()
+        && isValidId(userId)
+        && isValidStaffRole(incoming())
+        && incoming().uid == userId
+        && incoming().assignedBy == request.auth.uid
+        && incoming().updatedAt == request.time;
+      allow delete: if isAdmin();
+    }
+
+    // 7. Campus Complaints & Status History
+    match /complaints/{complaintId} {
+      allow get: if isValidId(complaintId)
+        && isSignedIn()
+        && (resource.data.studentId == request.auth.uid || isStaff());
+
+      allow list: if isSignedIn()
+        && (resource.data.studentId == request.auth.uid || isStaff());
+
+      allow create: if isVerifiedUser()
+        && isValidId(complaintId)
+        && isValidComplaint(incoming())
+        && incoming().complaintId == complaintId
+        && incoming().studentId == request.auth.uid
+        && incoming().status == 'Submitted'
+        && (
+          incoming().imageUrl.size() == 0 ||
+          (
+            incoming().imageUrl.size() >= 10
+            && incoming().imageUrl.matches('^https://.*')
+          )
+        )
+        && (!('imageStoragePath' in incoming()) || (
+          incoming().imageUrl.size() >= 10
+          && incoming().imageStoragePath.split('/').size() >= 4
+          && incoming().imageStoragePath.split('/')[0] == 'complaints'
+          && incoming().imageStoragePath.split('/')[1] == request.auth.uid
+          && incoming().imageStoragePath.split('/')[2] == complaintId
+        ))
+        && incoming().confirmedPriority == incoming().suggestedPriority
+        && incoming().resolutionNotes.size() == 0
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(complaintId)
+        && isValidComplaint(incoming())
+        && incoming().complaintId == existing().complaintId
+        && incoming().studentId == existing().studentId
+        && incoming().suggestedPriority == existing().suggestedPriority
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          canManageDepartment(existing().assignedDepartment) ||
+          (
+            isOwner(existing().studentId)
+            && !(existing().status in ['Resolved', 'Rejected'])
+            && incoming().diff(existing()).affectedKeys().hasOnly(['description', 'location', 'updatedAt'])
+          )
+        );
+
+      allow delete: if isAdmin();
+
+      match /history/{historyId} {
+        allow get: if isValidId(complaintId)
+          && isValidId(historyId)
+          && isSignedIn()
+          && exists(/databases/$(database)/documents/complaints/$(complaintId))
+          && (parentComplaint(complaintId).studentId == request.auth.uid || isStaff());
+
+        allow list: if isSignedIn()
+          && exists(/databases/$(database)/documents/complaints/$(complaintId))
+          && (parentComplaint(complaintId).studentId == request.auth.uid || isStaff());
+
+        allow create: if isVerifiedUser()
+          && isValidId(complaintId)
+          && isValidId(historyId)
+          && exists(/databases/$(database)/documents/complaints/$(complaintId))
+          && isValidStatusHistory(incoming())
+          && incoming().actorUid == request.auth.uid
+          && incoming().createdAt == request.time
+          && (
+            canManageDepartment(parentComplaint(complaintId).assignedDepartment) ||
+            (
+              parentComplaint(complaintId).studentId == request.auth.uid
+              && parentComplaint(complaintId).status == 'Submitted'
+              && incoming().title.matches('^Complaint Submitted.*')
+            )
+          );
+
+        allow update, delete: if false;
+      }
+    }
+
+    // 8. Anonymized Complaint Index (PII-free summary for duplicate detection)
+    match /complaintIndex/{complaintId} {
+      allow get: if isValidId(complaintId)
+        && isSignedIn()
+        && resource.data.isPublicIndex == true;
+
+      allow list: if isSignedIn()
+        && resource.data.isPublicIndex == true;
+
+      allow create: if isVerifiedUser()
+        && isValidId(complaintId)
+        && isValidComplaintIndex(incoming())
+        && incoming().complaintId == complaintId
+        && incoming().status == 'Submitted'
+        && incoming().createdAt == request.time
+        && exists(/databases/$(database)/documents/complaints/$(complaintId))
+        && get(/databases/$(database)/documents/complaints/$(complaintId)).data.studentId == request.auth.uid;
+
+      allow update: if isVerifiedUser()
+        && isValidId(complaintId)
+        && isValidComplaintIndex(incoming())
+        && incoming().complaintId == existing().complaintId
+        && incoming().createdAt == existing().createdAt
+        && (
+          isAdmin() ||
+          (
+            exists(/databases/$(database)/documents/complaints/$(complaintId))
+            && get(/databases/$(database)/documents/complaints/$(complaintId)).data.studentId == request.auth.uid
+            && incoming().diff(existing()).affectedKeys().hasOnly(['descriptionSnippet', 'location', 'building'])
+          )
+        );
+
+      allow delete: if isAdmin();
+    }
+
+    // 9. Campus Operations Departments (Routing & Assigned Admin Permissions)
+    match /departments/{departmentId} {
+      allow get: if isValidId(departmentId) && isStaff();
+      allow list: if isStaff();
+
+      allow create, update: if isAdmin()
+        && isValidId(departmentId)
+        && isValidDepartment(incoming())
+        && incoming().departmentId == departmentId;
+
+      allow delete: if isAdmin() && isValidId(departmentId);
+    }
+
+    // 10. User-Scoped Real-Time Notifications
+    match /notifications/{notificationId} {
+      allow get: if isValidId(notificationId)
+        && isSignedIn()
+        && (resource.data.userId == request.auth.uid || isAdmin());
+
+      allow list: if isSignedIn()
+        && resource.data.userId == request.auth.uid;
+
+      allow create: if isVerifiedUser()
+        && isValidId(notificationId)
+        && isValidNotification(incoming())
+        && incoming().notificationId == notificationId
+        && incoming().read == false
+        && incoming().createdAt == request.time
+        && (isAdmin() || incoming().userId == request.auth.uid);
+
+      allow update: if isVerifiedUser()
+        && isValidId(notificationId)
+        && isValidNotification(incoming())
+        && isOwner(existing().userId)
+        && incoming().notificationId == existing().notificationId
+        && incoming().userId == existing().userId
+        && incoming().message == existing().message
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['read']);
+
+      allow delete: if isAdmin() || (isVerifiedUser() && isOwner(existing().userId));
+    }
+  }
+}

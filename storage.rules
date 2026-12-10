@@ -1,0 +1,50 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // 1. Default-Deny Safety Net
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidComplaintImage() {
+      return request.resource != null
+        && request.resource.size > 0
+        && request.resource.size <= 5 * 1024 * 1024
+        && request.resource.contentType != null
+        && request.resource.contentType.matches('image/(jpeg|jpg|png|webp)');
+    }
+
+    // 2. Complaint Photographic Evidence (Owner-confined uploads, 5 MB limit, JPG/JPEG/PNG/WEBP)
+    match /complaints/{studentId}/{complaintId}/{fileName} {
+      allow read: if isSignedIn()
+        && isValidId(studentId)
+        && isValidId(complaintId);
+
+      allow create, update: if isVerifiedUser()
+        && request.auth.uid == studentId
+        && isValidId(studentId)
+        && isValidId(complaintId)
+        && fileName.size() >= 1
+        && fileName.size() <= 180
+        && fileName.matches('^[a-zA-Z0-9_\\-.]+\\.(jpg|jpeg|png|webp|JPG|JPEG|PNG|WEBP)$')
+        && isValidComplaintImage();
+
+      allow delete: if isVerifiedUser()
+        && request.auth.uid == studentId
+        && isValidId(studentId)
+        && isValidId(complaintId);
+    }
+  }
+}

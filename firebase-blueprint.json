@@ -1,0 +1,391 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "CampusPulse AI user account document. Public registration enforces role = 'student'; reads are restricted to owner or admin to protect email PII.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "role": {
+          "type": "string",
+          "enum": ["student", "admin", "management"]
+        },
+        "department": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "name", "email", "role", "department", "createdAt"]
+    },
+    "StaffRole": {
+      "title": "StaffRole",
+      "description": "Trusted RBAC role assignment document managed exclusively by administrators.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin", "management"]
+        },
+        "assignedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "role", "assignedBy", "updatedAt"]
+    },
+    "Complaint": {
+      "title": "Complaint",
+      "description": "Campus issue report submitted by a student with AI triage metadata and real-time resolution tracking.",
+      "type": "object",
+      "properties": {
+        "complaintId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "description": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 2000
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "imageStoragePath": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "location": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "category": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "suggestedPriority": {
+          "type": "string",
+          "enum": ["Critical", "High", "Medium", "Low"]
+        },
+        "confirmedPriority": {
+          "type": "string",
+          "enum": ["Critical", "High", "Medium", "Low"]
+        },
+        "aiExplanation": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 1000
+        },
+        "assignedDepartment": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Submitted",
+            "Under Review",
+            "Assigned",
+            "In Progress",
+            "Resolved",
+            "Rejected"
+          ]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "resolutionNotes": {
+          "type": "array",
+          "description": "Bounded list of resolution notes (max 50 entries)."
+        },
+        "reporterName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "aiConfidence": {
+          "type": "integer"
+        },
+        "aiSuggestedCategory": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "aiLocationHint": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "aiSummary": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "aiImageStatus": {
+          "type": "string",
+          "enum": ["clear", "unclear", "not_provided"]
+        },
+        "aiNeedsClarification": {
+          "type": "boolean"
+        },
+        "aiClarificationPrompt": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "aiUrgentReview": {
+          "type": "boolean"
+        },
+        "aiHazardNote": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "aiDuplicateIds": {
+          "type": "array",
+          "description": "Possible matching complaint IDs identified by AI duplicate detection (max 10)."
+        },
+        "aiDuplicateExplanation": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "duplicatesCount": {
+          "type": "integer"
+        },
+        "assignedTechnician": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "targetSla": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        }
+      },
+      "required": [
+        "complaintId",
+        "studentId",
+        "title",
+        "description",
+        "imageUrl",
+        "location",
+        "category",
+        "suggestedPriority",
+        "confirmedPriority",
+        "aiExplanation",
+        "assignedDepartment",
+        "status",
+        "createdAt",
+        "updatedAt",
+        "resolutionNotes"
+      ]
+    },
+    "StatusHistoryEntry": {
+      "title": "StatusHistoryEntry",
+      "description": "Immutable timeline event recording status or department transitions.",
+      "type": "object",
+      "properties": {
+        "actorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["actorUid", "title", "createdAt"]
+    },
+    "ComplaintIndex": {
+      "title": "ComplaintIndex",
+      "description": "Anonymized, PII-free campus complaint summary used for category, location, and time-window duplicate detection.",
+      "type": "object",
+      "properties": {
+        "complaintId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "descriptionSnippet": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 600
+        },
+        "category": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "location": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "building": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Submitted", "Under Review", "Assigned", "In Progress", "Resolved", "Rejected"]
+        },
+        "isPublicIndex": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["complaintId", "title", "descriptionSnippet", "category", "location", "building", "status", "isPublicIndex", "createdAt"]
+    },
+    "Department": {
+      "title": "Department",
+      "description": "Campus operations department routing record specifying assigned administrator UIDs.",
+      "type": "object",
+      "properties": {
+        "departmentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "departmentName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "assignedAdminIds": {
+          "type": "array",
+          "description": "List of administrator UIDs permitted to manage complaints assigned to this department (max 30)."
+        }
+      },
+      "required": ["departmentId", "departmentName", "assignedAdminIds"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "User-scoped notification alerting a student or staff member about complaint status or role updates.",
+      "type": "object",
+      "properties": {
+        "notificationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 500
+        },
+        "read": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["notificationId", "userId", "message", "read", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "User profiles containing uid, name, email (owner/admin read-only), role, department, and createdAt"
+    },
+    "/staffRoles/{userId}": {
+      "schema": { "$ref": "#/entities/StaffRole" },
+      "description": "Trusted staff role assignments (admin/management)"
+    },
+    "/complaints/{complaintId}": {
+      "schema": { "$ref": "#/entities/Complaint" },
+      "description": "Campus issue reports with real-time status, triage priority, and resolutionNotes"
+    },
+    "/complaints/{complaintId}/history/{historyId}": {
+      "schema": { "$ref": "#/entities/StatusHistoryEntry" },
+      "description": "Status history subcollection for a complaint"
+    },
+    "/complaintIndex/{complaintId}": {
+      "schema": { "$ref": "#/entities/ComplaintIndex" },
+      "description": "PII-free complaint index for duplicate detection"
+    },
+    "/departments/{departmentId}": {
+      "schema": { "$ref": "#/entities/Department" },
+      "description": "Department routing configuration mapping departmentId and departmentName to assignedAdminIds"
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "Real-time user-scoped notifications tracking read status and creation time"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "CampusPulse AI",
+  "description": "Intelligent campus operations platform for reporting, AI-assisted triaging, and resolving university facility, IT, and safety issues.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

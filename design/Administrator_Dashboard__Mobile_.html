@@ -1,0 +1,348 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administrator Dashboard — CampusPulse AI (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="53285bcb4c6601d9===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy': '#0F2942',
+        'on-navy': '#FFFFFF',
+        'royal': '#1A56DB',
+        'on-royal': '#FFFFFF',
+        'ice': '#EFF6FF',
+        'on-ice': '#0F2942',
+        'success': '#137333',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F4EA',
+        'on-success-container': '#0D652D',
+        'warning': '#B06000',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF7E0',
+        'on-warning-container': '#7A4100',
+        'info': '#1A56DB',
+        'on-info': '#FFFFFF',
+        'info-container': '#DBE1FF',
+        'on-info-container': '#00297A',
+        'light-primary': '#003FB1',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1A56DB',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#49607C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C7DFFF',
+        'light-on-secondary-container': '#0F2942',
+        'light-tertiary': '#852B00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCF',
+        'light-on-tertiary-container': '#5B1B00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#191B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E4',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3FE',
+        'light-surface-container': '#EDEDF8',
+        'light-surface-container-high': '#E7E7F3',
+        'light-surface-container-highest': '#E2E1ED',
+        'light-on-surface': '#191B23',
+        'light-surface-variant': '#DFE1F3',
+        'light-on-surface-variant': '#434654',
+        'light-outline': '#737686',
+        'light-outline-variant': '#C3C5D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B5C4FF',
+        'dark-primary': '#B5C4FF',
+        'dark-on-primary': '#00297A',
+        'dark-primary-container': '#1A56DB',
+        'dark-on-primary-container': '#D4DCFF',
+        'dark-secondary': '#B0C9E8',
+        'dark-on-secondary': '#19324B',
+        'dark-secondary-container': '#314863',
+        'dark-on-secondary-container': '#D1E4FF',
+        'dark-tertiary': '#FFB59A',
+        'dark-on-tertiary': '#5B1B00',
+        'dark-tertiary-container': '#802A00',
+        'dark-on-tertiary-container': '#FFDBCF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E2E1ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373941',
+        'dark-surface-container-lowest': '#0C0E15',
+        'dark-surface-container-low': '#191B23',
+        'dark-surface-container': '#1D1F27',
+        'dark-surface-container-high': '#282A32',
+        'dark-surface-container-highest': '#33343D',
+        'dark-on-surface': '#E2E1ED',
+        'dark-surface-variant': '#434654',
+        'dark-on-surface-variant': '#C3C5D7',
+        'dark-outline': '#8D90A0',
+        'dark-outline-variant': '#434654',
+        'dark-inverse-surface': '#E2E1ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#1353D8',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.96px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.48px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.72px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.36px', fontWeight: '700' }],
+        'headline-lg': ['30px', { lineHeight: '38px', letterSpacing: '-0.45px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- Mobile App Bar -->
+    <header class="sticky top-0 z-30 h-14 bg-navy text-on-navy px-4 flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <button type="button" onclick="document.getElementById(&#39;m-admin-nav&#39;).classList.toggle(&#39;hidden&#39;)" aria-label="Open menu" class="p-1.5 rounded hover:bg-dark-surface-container-high shrink-0">
+          <span class="material-symbols-outlined text-[22px]">menu</span>
+        </button>
+        <span class="font-headline text-title-md truncate" data-design-text-token="title-md">Admin Console</span>
+      </div>
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrC7OHbbNcyYhrri_BrfpMpB8cCZg0Y9DkCT-rczldiXclnqxMi-0onMOTNzvVxMtTtpgy-ZW6KajmtHO7l6pdSW4YjXNiU3Y6pk4mR2DnyvPwYCbzruPCrs-Jh05HokTzuzltblcG4Lp1rolouKgeJAzSBOrisl2bzhNzSIJi2lxarHYRMkIw6-pEVPjp50cm6_PAL51YswbmY5sz7b3c_dlcwuJGfpod_FMVIMm4r9eOjo2TMVcQ" alt="David Chen" class="w-8 h-8 rounded-full object-cover shrink-0" data-stitch-original-src="d4b133777861280a===../../images/avatar_admin.jpg">
+    </header>
+
+    <nav id="m-admin-nav" class="hidden bg-navy text-on-navy px-4 py-3 flex flex-col gap-gutter-xs border-t border-dark-outline-variant" aria-label="Mobile navigation">
+      <a href="../student-dashboard-mobile/StudentDashboardMobile.html" class="px-3 py-2 rounded text-light-inverse-primary font-label text-label-lg">Student Portal</a>
+      <a href="AdministratorDashboardMobile.html" class="px-3 py-2 rounded bg-light-primary-container font-label text-label-lg">Admin Console (42)</a>
+      <a href="../management-dashboard-mobile/ManagementDashboardMobile.html" class="px-3 py-2 rounded text-light-inverse-primary font-label text-label-lg">Management</a>
+      <a href="../complaint-details-mobile/ComplaintDetailsMobile.html" class="px-3 py-2 rounded text-light-inverse-primary font-label text-label-lg">Ticket Details</a>
+    </nav>
+
+    <main class="flex-1 p-4 flex flex-col gap-gutter-lg">
+      <!-- Overview Statistics (2x2 compact grid) -->
+      <section class="grid grid-cols-2 gap-gutter-sm">
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3.5 shadow-sm">
+          <span class="font-label text-label-sm text-light-on-surface-variant">Open Queue</span>
+          <p class="font-headline text-headline-md text-navy tabular-nums">42</p>
+        </article>
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3.5 shadow-sm">
+          <span class="font-label text-label-sm text-light-on-surface-variant">High Priority</span>
+          <p class="font-headline text-headline-md text-light-error tabular-nums">7</p>
+        </article>
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3.5 shadow-sm">
+          <span class="font-label text-label-sm text-light-on-surface-variant">Avg. Response</span>
+          <p class="font-headline text-headline-md text-navy tabular-nums">1.8 hrs</p>
+        </article>
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3.5 shadow-sm">
+          <span class="font-label text-label-sm text-light-on-surface-variant">Duplicates</span>
+          <p class="font-headline text-headline-md text-navy tabular-nums">5</p>
+        </article>
+      </section>
+
+      <!-- Filters -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 shadow-sm flex flex-col gap-gutter-sm">
+        <h1 class="font-headline text-title-lg text-navy" data-design-text-token="title-lg">Complaints Queue</h1>
+        <div class="grid grid-cols-3 gap-gutter-xs">
+          <select id="m-filter-status" onchange="mFilterQueue()" aria-label="Filter status" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-2 py-2 font-label text-label-sm text-navy focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+            <option value="all">Status</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Pending Review">Pending</option>
+            <option value="Resolved">Resolved</option>
+          </select>
+          <select id="m-filter-category" onchange="mFilterQueue()" aria-label="Filter category" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-2 py-2 font-label text-label-sm text-navy focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+            <option value="all">Category</option>
+            <option value="AV &amp; IT Support">AV &amp; IT</option>
+            <option value="Facilities &amp; HVAC">HVAC</option>
+            <option value="Campus Safety">Safety</option>
+          </select>
+          <select id="m-filter-priority" onchange="mFilterQueue()" aria-label="Filter priority" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-2 py-2 font-label text-label-sm text-navy focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+            <option value="all">Priority</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+          </select>
+        </div>
+
+        <!-- Mobile Complaint Cards -->
+        <div id="m-queue-list" class="flex flex-col gap-gutter-sm pt-1">
+          <div onclick="mSelectTicket(&#39;CP-2048&#39;)" data-status="In Progress" data-category="AV &amp; IT Support" data-priority="High" class="p-3 rounded-md border border-light-primary bg-ice flex flex-col gap-1.5 cursor-pointer">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-mono-sm text-navy">CP-2048</span>
+              <div class="flex items-center gap-1">
+                <span class="px-2 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm">High</span>
+                <span class="px-2 py-0.5 rounded-full bg-info-container text-on-info-container font-label text-label-sm">In Progress</span>
+              </div>
+            </div>
+            <p class="font-title text-title-sm text-navy">Projector warning LED in Lecture Hall B</p>
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-sm text-light-on-surface-variant">Engineering Block</span>
+              <span class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">2 duplicates</span>
+            </div>
+          </div>
+
+          <div onclick="mSelectTicket(&#39;CP-2047&#39;)" data-status="Pending Review" data-category="Facilities &amp; HVAC" data-priority="High" class="p-3 rounded-md border border-light-outline-variant flex flex-col gap-1.5 cursor-pointer">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-mono-sm text-navy">CP-2047</span>
+              <div class="flex items-center gap-1">
+                <span class="px-2 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm">High</span>
+                <span class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Pending</span>
+              </div>
+            </div>
+            <p class="font-title text-title-sm text-navy">HVAC cooling failure in Room 302</p>
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-sm text-light-on-surface-variant">Science Hall</span>
+              <span class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">3 duplicates</span>
+            </div>
+          </div>
+
+          <div onclick="mSelectTicket(&#39;CP-2045&#39;)" data-status="Pending Review" data-category="Campus Safety" data-priority="Medium" class="p-3 rounded-md border border-light-outline-variant flex flex-col gap-1.5 cursor-pointer">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-mono-sm text-navy">CP-2045</span>
+              <div class="flex items-center gap-1">
+                <span class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Medium</span>
+              </div>
+            </div>
+            <p class="font-title text-title-sm text-navy">Pathway bollard light flickering</p>
+            <span class="font-body text-body-sm text-light-on-surface-variant">West Residence Walk</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Selected Complaint Triage Panel -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 shadow-sm flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span id="m-panel-id" class="font-mono text-mono-md text-light-primary">CP-2048</span>
+          <a href="../complaint-details-mobile/ComplaintDetailsMobile.html" class="font-label text-label-md text-light-primary hover:underline">Full Details</a>
+        </div>
+        <h2 id="m-panel-title" class="font-title text-title-md text-navy">Projector warning LED in Lecture Hall B</h2>
+
+        <div class="rounded bg-ice border border-light-outline-variant p-3">
+          <p class="font-title text-title-sm text-navy flex items-center gap-1">
+            <span class="material-symbols-outlined text-[16px] text-light-primary">auto_awesome</span>
+            <span>AI Suggestion (97%)</span>
+          </p>
+          <p id="m-panel-ai" class="font-body text-body-sm text-navy mt-1">AV &amp; IT Support · High Priority · 2 linked duplicates.</p>
+        </div>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-navy">Assign Department</span>
+          <select id="m-panel-dept" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2.5 text-body-md text-navy focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+            <option selected>AV &amp; IT Support</option>
+            <option>Facilities &amp; HVAC</option>
+            <option>Campus Safety</option>
+          </select>
+        </label>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-navy">Update Status</span>
+          <select id="m-panel-status" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2.5 text-body-md text-navy focus:border-light-primary focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+            <option selected>In Progress</option>
+            <option>Pending Review</option>
+            <option>Resolved</option>
+          </select>
+        </label>
+
+        <div id="m-admin-toast" class="hidden rounded bg-success-container text-on-success-container px-3 py-2 font-label text-label-md">
+          Triage update saved.
+        </div>
+
+        <button type="button" onclick="document.getElementById(&#39;m-admin-toast&#39;).classList.remove(&#39;hidden&#39;)" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-royal transition-colors shadow-sm">
+          <span data-design-text-token="label-lg">Save Triage Update</span>
+        </button>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const mData = {
+      'CP-2048': { title: 'Projector warning LED in Lecture Hall B', ai: 'AV & IT Support · High Priority · 2 linked duplicates.', dept: 'AV & IT Support', status: 'In Progress' },
+      'CP-2047': { title: 'HVAC cooling failure in Room 302', ai: 'Facilities & HVAC · High Priority · 3 linked duplicates.', dept: 'Facilities & HVAC', status: 'Pending Review' },
+      'CP-2045': { title: 'Pathway bollard light flickering', ai: 'Campus Safety · Medium Priority.', dept: 'Campus Safety', status: 'Pending Review' }
+    };
+    function mSelectTicket(id) {
+      const t = mData[id];
+      if (!t) return;
+      document.getElementById('m-panel-id').textContent = id;
+      document.getElementById('m-panel-title').textContent = t.title;
+      document.getElementById('m-panel-ai').textContent = t.ai;
+      document.getElementById('m-panel-dept').value = t.dept;
+      document.getElementById('m-panel-status').value = t.status;
+    }
+    function mFilterQueue() {
+      const s = document.getElementById('m-filter-status').value;
+      const c = document.getElementById('m-filter-category').value;
+      const p = document.getElementById('m-filter-priority').value;
+      document.querySelectorAll('#m-queue-list > div').forEach(card => {
+        const ok = (s === 'all' || card.dataset.status === s) && (c === 'all' || card.dataset.category === c) && (p === 'all' || card.dataset.priority === p);
+        card.classList.toggle('hidden', !ok);
+      });
+    }
+  </script>
+
+
+</body></html>

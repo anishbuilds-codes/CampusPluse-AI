@@ -1,0 +1,337 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complaint Details CP-2048 — CampusPulse AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="53285bcb4c6601d9===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy': '#0F2942',
+        'on-navy': '#FFFFFF',
+        'royal': '#1A56DB',
+        'on-royal': '#FFFFFF',
+        'ice': '#EFF6FF',
+        'on-ice': '#0F2942',
+        'success': '#137333',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F4EA',
+        'on-success-container': '#0D652D',
+        'warning': '#B06000',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF7E0',
+        'on-warning-container': '#7A4100',
+        'info': '#1A56DB',
+        'on-info': '#FFFFFF',
+        'info-container': '#DBE1FF',
+        'on-info-container': '#00297A',
+        'light-primary': '#003FB1',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1A56DB',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#49607C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C7DFFF',
+        'light-on-secondary-container': '#0F2942',
+        'light-tertiary': '#852B00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCF',
+        'light-on-tertiary-container': '#5B1B00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#191B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E4',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3FE',
+        'light-surface-container': '#EDEDF8',
+        'light-surface-container-high': '#E7E7F3',
+        'light-surface-container-highest': '#E2E1ED',
+        'light-on-surface': '#191B23',
+        'light-surface-variant': '#DFE1F3',
+        'light-on-surface-variant': '#434654',
+        'light-outline': '#737686',
+        'light-outline-variant': '#C3C5D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B5C4FF',
+        'dark-primary': '#B5C4FF',
+        'dark-on-primary': '#00297A',
+        'dark-primary-container': '#1A56DB',
+        'dark-on-primary-container': '#D4DCFF',
+        'dark-secondary': '#B0C9E8',
+        'dark-on-secondary': '#19324B',
+        'dark-secondary-container': '#314863',
+        'dark-on-secondary-container': '#D1E4FF',
+        'dark-tertiary': '#FFB59A',
+        'dark-on-tertiary': '#5B1B00',
+        'dark-tertiary-container': '#802A00',
+        'dark-on-tertiary-container': '#FFDBCF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E2E1ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373941',
+        'dark-surface-container-lowest': '#0C0E15',
+        'dark-surface-container-low': '#191B23',
+        'dark-surface-container': '#1D1F27',
+        'dark-surface-container-high': '#282A32',
+        'dark-surface-container-highest': '#33343D',
+        'dark-on-surface': '#E2E1ED',
+        'dark-surface-variant': '#434654',
+        'dark-on-surface-variant': '#C3C5D7',
+        'dark-outline': '#8D90A0',
+        'dark-outline-variant': '#434654',
+        'dark-inverse-surface': '#E2E1ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#1353D8',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.96px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.48px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.72px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.36px', fontWeight: '700' }],
+        'headline-lg': ['30px', { lineHeight: '38px', letterSpacing: '-0.45px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-screen flex">
+    <!-- Sidebar Navigation -->
+    <aside class="hidden lg:flex lg:w-64 lg:flex-col bg-navy text-on-navy min-h-screen shrink-0">
+      <div class="h-16 px-6 flex items-center gap-gutter-sm border-b border-dark-outline-variant">
+        <span class="w-8 h-8 rounded bg-light-primary-container text-light-on-primary-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]">apartment</span>
+        </span>
+        <span class="font-headline text-title-md" data-design-text-token="title-md">CampusPulse AI</span>
+      </div>
+
+      <nav class="flex-1 p-4 flex flex-col gap-gutter-xs" aria-label="Workspace navigation">
+        <a href="../student-dashboard/StudentDashboard.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-inverse-primary hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">dashboard</span>
+          <span>Student Portal</span>
+        </a>
+        <a href="../admin-dashboard/AdministratorDashboard.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-inverse-primary hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">admin_panel_settings</span>
+          <span>Admin Console</span>
+        </a>
+        <a href="../management-dashboard/ManagementDashboard.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-inverse-primary hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]">analytics</span>
+          <span>Management</span>
+        </a>
+        <a href="ComplaintDetails.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[20px]">receipt_long</span>
+          <span>Ticket Details</span>
+        </a>
+      </nav>
+
+      <div class="p-4 border-t border-dark-outline-variant flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBWt5js_CeCAxGxFMt2bNbsKu6guuar1LRh375AFsaWf_yr80tNYBka7Afluew2OTMhJDXmJ7ZhaiAuRjiR1hhPWcICgiJhpa1OrwKafDPFls6AyR5SnO9u-kw9rRKevRm2bn5Wb5NYAt4Q2MtE_OAePzUcbmjZDRn7CN3YEdH2Me4UjSA_hYiG3c5AMqt6O-gYJABOsXu-d0vmbYP0gNOz4KeLW6AmgjTmvWQnyB61S2bddOiSaIyjNA" alt="Maya Lin" class="w-9 h-9 rounded-full object-cover" data-stitch-original-src="56ca6484d7e58fbc===../../images/avatar_student.jpg">
+          <div>
+            <p class="font-title text-title-sm" data-design-text-token="title-sm">Maya Lin</p>
+            <p class="font-body text-body-sm text-light-inverse-primary" data-design-text-token="body-sm">Computer Science &#39;27</p>
+          </div>
+        </div>
+        <a href="../login-signup/LoginAndSignup.html" aria-label="Sign out" class="text-light-inverse-primary hover:text-on-navy">
+          <span class="material-symbols-outlined text-[18px]">logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Contextual Header -->
+      <header class="h-16 bg-light-surface-container-lowest border-b border-light-outline-variant px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-gutter-md sticky top-0 z-20">
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../student-dashboard/StudentDashboard.html" class="inline-flex items-center gap-1 text-light-primary font-label text-label-lg hover:underline">
+            <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+            <span>Back to Dashboard</span>
+          </a>
+        </div>
+        <span class="font-mono text-mono-md text-navy tabular-nums">Ticket CP-2048</span>
+      </header>
+
+      <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto flex flex-col gap-gutter-lg">
+        <!-- Title & Badges -->
+        <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="font-mono text-mono-md text-light-primary tabular-nums">CP-2048</span>
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-info-container text-on-info-container font-label text-label-sm">In Progress</span>
+              <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm">High Priority</span>
+            </div>
+            <h1 class="font-headline text-headline-lg text-navy" data-design-text-token="headline-lg">Projector warning LED in Lecture Hall B</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Engineering Block · Reported by Maya Lin on Dec 6, 2026 at 09:14 AM
+            </p>
+          </div>
+        </section>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+          <!-- Left Column: Description, Photo, Resolution Notes -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+              <h2 class="font-headline text-headline-sm text-navy" data-design-text-token="headline-sm">Complaint Description &amp; Evidence</h2>
+              <p class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">
+                The ceiling-mounted laser projector in Engineering Lecture Hall B is displaying a solid red warning LED and fails to detect HDMI input from the podium. Two morning classes (CS-201 and EE-104) were unable to project lecture slides.
+              </p>
+              <div class="rounded-md overflow-hidden border border-light-outline-variant">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBqyT4-2tXI-cHWoTnVSUmlgMqj6QGA87vm9P91FuOwfIXxkT9LiZD6-FF7rBPRDxhhG17MKLpsy6t6OgbJzBX_0avXg7xDhhzxH1-dX_GaZbcMtjA9jdK0opZHMJ_auGQZk93kE56NJieY9XdHqmPVhb4WL9pJ0lDo-lGyfbyd5ui_GpakMgkpb8Uz8AscclSP2paiHtbwuqMf3XOGe4cFcBczHXs5KS81AQ9HctpsoejtXWfv8sv49D4qIpi05_8" alt="Ceiling-mounted projector in Lecture Hall B showing red warning LED" class="w-full h-72 object-cover" data-stitch-original-src="c238c5d38fd68c51===../../images/issue_projector_photo.jpg">
+                <div class="px-4 py-2.5 bg-light-surface-container-low border-t border-light-outline-variant flex items-center justify-between">
+                  <span class="font-body text-body-sm text-light-on-surface-variant">projector_hall_b.jpg</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant">Uploaded Dec 6 · 09:14</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- Resolution Notes -->
+            <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+              <h2 class="font-headline text-headline-sm text-navy" data-design-text-token="headline-sm">Resolution Notes</h2>
+              <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-4 flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-title text-title-sm text-navy">Marcus Vance · Senior AV Technician</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant">Dec 6 · 10:05</span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
+                  Confirmed thermal lamp module fault on site. Replacement laser unit retrieved from Engineering Depot; installation scheduled during the 12:30 PM room break.
+                </p>
+              </div>
+            </section>
+          </div>
+
+          <!-- Right Column: AI Analysis, Department Assignment, Status History -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+            <!-- AI Analysis Card -->
+            <section class="bg-ice border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+              <header class="flex items-center justify-between">
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-light-primary text-[20px]">auto_awesome</span>
+                  <h2 class="font-headline text-headline-sm text-navy" data-design-text-token="headline-sm">AI Analysis</h2>
+                </div>
+                <span class="font-mono text-mono-sm text-light-primary">97% Confidence</span>
+              </header>
+              <p class="font-body text-body-md text-navy" data-design-text-token="body-md">
+                Vision and text classification identified a classroom AV hardware fault in an active lecture hall. High priority assigned due to impact on scheduled instruction.
+              </p>
+              <div class="flex flex-wrap gap-gutter-xs pt-1">
+                <span class="px-2.5 py-1 rounded-full bg-info-container text-on-info-container font-label text-label-sm">Category: AV &amp; IT Support</span>
+                <span class="px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">2 Linked Duplicates</span>
+              </div>
+            </section>
+
+            <!-- Department Assignment -->
+            <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+              <h2 class="font-headline text-headline-sm text-navy" data-design-text-token="headline-sm">Department Assignment</h2>
+              <div class="flex items-center justify-between py-2 border-b border-light-outline-variant">
+                <span class="font-body text-body-md text-light-on-surface-variant">Department</span>
+                <span class="font-title text-title-sm text-navy">AV &amp; IT Support</span>
+              </div>
+              <div class="flex items-center justify-between py-2 border-b border-light-outline-variant">
+                <span class="font-body text-body-md text-light-on-surface-variant">Assigned Technician</span>
+                <span class="font-title text-title-sm text-navy">Marcus Vance</span>
+              </div>
+              <div class="flex items-center justify-between py-2">
+                <span class="font-body text-body-md text-light-on-surface-variant">Target SLA</span>
+                <span class="font-mono text-mono-md text-navy tabular-nums">4.0 Hours</span>
+              </div>
+            </section>
+
+            <!-- Status History & Timestamps -->
+            <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+              <h2 class="font-headline text-headline-sm text-navy" data-design-text-token="headline-sm">Status History</h2>
+              <ol class="flex flex-col gap-gutter-md border-l-2 border-light-outline-variant pl-4 ml-2">
+                <li class="flex flex-col gap-0.5">
+                  <span class="font-title text-title-sm text-navy">Technician Dispatched (In Progress)</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Dec 6, 2026 · 09:42</span>
+                </li>
+                <li class="flex flex-col gap-0.5">
+                  <span class="font-title text-title-sm text-navy">Assigned to AV &amp; IT Support</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Dec 6, 2026 · 09:16</span>
+                </li>
+                <li class="flex flex-col gap-0.5">
+                  <span class="font-title text-title-sm text-navy">AI Triage Completed (High Priority)</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Dec 6, 2026 · 09:14</span>
+                </li>
+                <li class="flex flex-col gap-0.5">
+                  <span class="font-title text-title-sm text-navy">Report Submitted by Maya Lin</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Dec 6, 2026 · 09:14</span>
+                </li>
+              </ol>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>
